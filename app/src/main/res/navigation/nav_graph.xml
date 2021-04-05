@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.hbc.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_monitoringFragment"
+            app:destination="@id/monitoringFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_allContactsFragment2"
+            app:destination="@id/allContactsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/monitoringFragment"
+        android:name="com.example.hbc.MonitoringFragment"
+        android:label="Monitoring"
+        tools:layout="@layout/fragment_monitoring" />
+    <fragment
+        android:id="@+id/allContactsFragment"
+        android:name="com.example.hbc.AllContactsFragment"
+        android:label="Contact Tracing"
+        tools:layout="@layout/fragment_all_contacts" >
+        <action
+            android:id="@+id/action_allContactsFragment2_to_addContactsFragment"
+            app:destination="@id/addContactsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addContactsFragment"
+        android:name="com.example.hbc.AddContactsFragment"
+        android:label="Add Contact"
+        tools:layout="@layout/fragment_add_contacts" />
+</navigation>
