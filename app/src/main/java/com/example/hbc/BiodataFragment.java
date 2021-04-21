@@ -12,17 +12,21 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.Spinner;
 
+import com.google.android.material.textfield.TextInputLayout;
 import com.hbb20.CountryCodePicker;
 import com.stepstone.stepper.BlockingStep;
 import com.stepstone.stepper.StepperLayout;
 import com.stepstone.stepper.VerificationError;
 
+import java.lang.reflect.Array;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -47,8 +51,9 @@ public class BiodataFragment extends Fragment implements BlockingStep {
     private String mParam1;
     private String mParam2;
 
-    EditText dob, fNameTxt, lNameTxt, mNameTxt, emailTxt, countyTxt, estateTxt, plotTxt,
+    EditText dob, fNameTxt, lNameTxt, mNameTxt, emailTxt, estateTxt, plotTxt,
             contactNameTxt, contactPhoneTxt, comorbiditiesTxt;
+    Spinner countySpinner;
     RadioGroup genderRadioGroup;
     CountryCodePicker countryPicker, contactPhoneCodePicker;
 
@@ -104,12 +109,12 @@ public class BiodataFragment extends Fragment implements BlockingStep {
         lNameTxt = getView().findViewById(R.id.lname_text);
         mNameTxt = getView().findViewById(R.id.mname_text);
         emailTxt = getView().findViewById(R.id.email_text);
-        countyTxt = getView().findViewById(R.id.county_text);
         estateTxt = getView().findViewById(R.id.estate_text);
         plotTxt = getView().findViewById(R.id.plot_number_text);
         contactNameTxt = getView().findViewById(R.id.contact_name_text);
         contactPhoneTxt = getView().findViewById(R.id.contact_phone_text);
         comorbiditiesTxt = getView().findViewById(R.id.comorbidities_text);
+        countySpinner = getView().findViewById(R.id.county_spinner);
 
         genderRadioGroup = getView().findViewById(R.id.gender_radio_group);
 
@@ -142,6 +147,7 @@ public class BiodataFragment extends Fragment implements BlockingStep {
             }
         });
 
+
         LinearLayout biodata = getView().findViewById(R.id.biodata);
         requiredFields = getViewsByTag((ViewGroup) biodata, "required");
     }
@@ -172,6 +178,10 @@ public class BiodataFragment extends Fragment implements BlockingStep {
                 formComplete = false;
             } else if (myView instanceof RadioGroup && ((RadioGroup) myView).getCheckedRadioButtonId() == View.NO_ID) {
                 ((RadioButton) ((RadioGroup) myView).getChildAt(1)).setError("Please select one option.");
+                myView.requestFocus();
+                formComplete = false;
+            } else if (myView instanceof Spinner && ((Spinner) myView).getSelectedItemPosition() <= 0) {
+                ((TextInputLayout) ((Spinner) myView).getParent()).setError("Please select one option.");
                 myView.requestFocus();
                 formComplete = false;
             }
@@ -211,7 +221,7 @@ public class BiodataFragment extends Fragment implements BlockingStep {
         hashMap.put("patient_gender", genderRadioGroup.getCheckedRadioButtonId() == R.id.male_radio ? "Male" : "Female");
         hashMap.put("patient_dob", dob.getText().toString());
         hashMap.put("patient_nationality", countryPicker.getSelectedCountryEnglishName());
-        hashMap.put("patient_county", countyTxt.getText().toString());
+        hashMap.put("patient_county", countySpinner.getSelectedItem().toString());
         hashMap.put("patient_estate_sublocation", estateTxt.getText().toString());
         hashMap.put("patient_precise_location", plotTxt.getText().toString());
         hashMap.put("patient_contact_person", contactNameTxt.getText().toString());

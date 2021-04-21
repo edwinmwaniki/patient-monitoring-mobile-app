@@ -3,7 +3,9 @@ package com.example.hbc;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.ContentValues;
 import android.content.Intent;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.os.PersistableBundle;
 import android.util.Log;
@@ -25,6 +27,11 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -32,9 +39,13 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
 
     private StepperLayout mStepperLayout;
     private MyStepperAdapter stepperAdapter;
+    private MySpecialStepperAdapter specialStepperAdapter;
     String phone = null;
     int patientID;
     int patientApproved;
+
+    private MyDBHelper myDBHelper;
+    private SQLiteDatabase hbcDB;
 
     private static final String CURRENT_STEP = "step";
     private static final String DATA = "data";
@@ -71,14 +82,21 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
         if (savedInstanceState != null) {
             savedInstanceState.getInt(CURRENT_STEP);
         } else if (patientApproved == 1) {
-            startPosition = 1;
+            //startPosition = 1;
         }
 
         data = savedInstanceState != null ? (HashMap<String, String>) savedInstanceState.getSerializable(DATA) : null;
 
         mStepperLayout = (StepperLayout) findViewById(R.id.stepperLayout);
-        stepperAdapter = new MyStepperAdapter(getSupportFragmentManager(), this);
-        mStepperLayout.setAdapter(stepperAdapter, startPosition);
+
+        if (patientApproved == 0) {
+            stepperAdapter = new MyStepperAdapter(getSupportFragmentManager(), this);
+            mStepperLayout.setAdapter(stepperAdapter, startPosition);
+        } else if (patientApproved == 1) {
+            specialStepperAdapter = new MySpecialStepperAdapter(getSupportFragmentManager(), this);
+            mStepperLayout.setAdapter(specialStepperAdapter, startPosition);
+        }
+
         mStepperLayout.setListener(this);
 
         progress = findViewById(R.id.progress_container);
@@ -104,9 +122,29 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
 
     @Override
     public void onCompleted(View completeButton) {
-        Log.d("complete", "complete!");
         startLoader();
         post_patient_data();
+
+        //save flight info to DB
+        ContentValues contentValues = new ContentValues();
+
+        contentValues.put("flight_number", formData.get("flight_number"));
+        contentValues.put("seat_number", formData.get("seat_number"));
+        contentValues.put("airline", formData.get("airline"));
+
+        Date date = Calendar.getInstance().getTime();
+        contentValues.put("date_created", date.getTime());
+
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        Date dateOfArrival;
+        try {
+            dateOfArrival = dateFormat.parse(formData.get("arrival_date") + "T00:00:00Z");
+            contentValues.put("arrival_date", dateOfArrival.getTime());
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+
+        save_flight_to_db(contentValues);
     }
 
     @Override
@@ -116,7 +154,7 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
 
     @Override
     public void onStepSelected(int newStepPosition) {
-        if (phone != null) {
+        if (phone != null && patientApproved == 0) {
             StatusFragment fragment = (StatusFragment) stepperAdapter.findStep(0);
             fragment.pass_data(phone, patientID, patientApproved);
         }
@@ -140,7 +178,7 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
     }
 
     private void post_patient_data() {
-        String url = "https://6219bf775343.ngrok.io/api/patient";
+        String url = "https://fa9b25fb319b.ngrok.io/api/patient";
 
         if (patientID > 0) {
             url += "/" + patientID;
@@ -172,7 +210,7 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
                                     jsonobject.getString("patient_l_name"), jsonobject.getString("patient_email"),
                                     jsonobject.getString("patient_phone_code"), jsonobject.getString("patient_phone_num"),
                                     jsonobject.getString("patient_dob"), null,
-                                    jsonobject.getString("patient_current_status"), jsonobject.getInt("patient_hcw_approved"));
+                                    jsonobject.getString("patient_current_status"), jsonobject.getInt("patient_hcw_approved"), PrescriptionsFragment.sqlDate_to_Long(jsonobject.getString("patient_date_registered")));
 
                             SharedPreferenceManager.getInstance(getApplicationContext()).userLogin(patient);
 
@@ -240,6 +278,18 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
         };
 
         MySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+    }
+
+    private void save_flight_to_db(ContentValues contentValues) {
+        if (myDBHelper == null) {
+            myDBHelper = new MyDBHelper(this);
+        }
+
+        if (hbcDB == null) {
+            hbcDB = myDBHelper.getWritableDatabase();
+        }
+
+        hbcDB.insert(MyDBHelper.FLIGHTS_TABLE_NAME, null, contentValues);
     }
 
     private void startLoader() {

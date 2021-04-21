@@ -149,13 +149,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <EditText
-                android:id="@+id/county_text"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:tag="required"
-                android:hint="@string/county_of_residence_label"
-                android:inputType="textCapWords" />
+                android:text="@string/county_of_residence_label" />
+
+            <Spinner
+                android:id="@+id/county_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:entries="@array/counties_kenya"
+                android:tag="required" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout

@@ -243,7 +243,7 @@ public class MonitoringFragment extends Fragment {
     private void post_daily_symptoms() {
         get_form_data();
 
-        String url = "https://4052fa90c3cf.ngrok.io/api/monitoring";
+        String url = "https://fa9b25fb319b.ngrok.io/api/monitoring";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 

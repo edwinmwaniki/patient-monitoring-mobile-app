@@ -37,6 +37,7 @@ public class AllContactsFragment extends Fragment {
 
     private MyDBHelper myDBHelper;
     private SQLiteDatabase hbcDB;
+
     private ListView listView;
     private ArrayList<MyContact> list;
     private ContactListAdapter contactListAdapter;
@@ -106,6 +107,9 @@ public class AllContactsFragment extends Fragment {
             }
         });
 
+        contactListAdapter = new ContactListAdapter(getContext(), R.layout.contact_list_layout, list);
+        listView.setAdapter(contactListAdapter);
+
         new LoadContacts().execute();
     }
 
@@ -170,7 +174,7 @@ public class AllContactsFragment extends Fragment {
 
         @Override
         protected String[] doInBackground(Void... voids) {
-            Cursor cursor = hbcDB.rawQuery("SELECT * FROM " + MyDBHelper.CONTACTS_TABLE_NAME + " WHERE deleted = 0 ORDER BY date_created DESC", null);
+            Cursor cursor = hbcDB.rawQuery("SELECT * FROM " + MyDBHelper.CONTACTS_TABLE_NAME + " WHERE deleted = 0 ORDER BY _id DESC", null);
 
             while (cursor.moveToNext()){
                 MyContact contact = new MyContact();
@@ -195,8 +199,7 @@ public class AllContactsFragment extends Fragment {
 
         @Override
         protected void onPostExecute(String[] strings) {
-            contactListAdapter = new ContactListAdapter(getContext(), R.layout.contact_list_layout, list);
-            listView.setAdapter(contactListAdapter);
+            contactListAdapter.notifyDataSetChanged();
         }
     }
 }

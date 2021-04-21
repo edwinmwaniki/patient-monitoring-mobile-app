@@ -171,8 +171,8 @@ public class FlightFragment extends Fragment implements BlockingStep {
     public VerificationError verifyStep() {
         if (flightRadio.getCheckedRadioButtonId() == View.NO_ID) {
             return new VerificationError("Please answer the given question.");
-        }else if(flightRadio.getCheckedRadioButtonId() == R.id.yes_radio && !validate()){
-            return new VerificationError("Please fill in all the required fields");
+        } else if (flightRadio.getCheckedRadioButtonId() == R.id.yes_radio && (!validate() || !validate_seat_number())) {
+            return new VerificationError("Please fill in all the required fields correctly");
         }
 
         return null;
@@ -221,6 +221,22 @@ public class FlightFragment extends Fragment implements BlockingStep {
         return formComplete;
     }
 
+    private boolean validate_seat_number() {
+        boolean formComplete = true;
+
+        String seat_number = seatText.getText().toString();
+
+        if (!seat_number.substring(0, 1).matches("[A-Za-z]+") || !isNumeric(seat_number.substring(1))) {
+            seatText.setError("Enter a valid seat number e.g. C19");
+            seatText.requestFocus();
+            formComplete = false;
+        } else {
+            seatText.setError("");
+        }
+
+        return formComplete;
+    }
+
     @Override
     public void onNextClicked(StepperLayout.OnNextClickedCallback callback) {
         callback.goToNextStep();
@@ -229,11 +245,11 @@ public class FlightFragment extends Fragment implements BlockingStep {
     @Override
     public void onCompleteClicked(StepperLayout.OnCompleteClickedCallback callback) {
         HashMap<String, String> hashMap = new HashMap<>();
-        hashMap.put("flightRadio", flightRadio.getCheckedRadioButtonId() == R.id.yes_radio?"Yes":"No");
+        hashMap.put("flightRadio", flightRadio.getCheckedRadioButtonId() == R.id.yes_radio ? "Yes" : "No");
 
         hashMap.put("airline", airlineText.getText().toString());
 
-        hashMap.put("flight_number", flightText.getText().toString());
+        hashMap.put("flight_number", (flightText.getText().toString().trim()).replaceAll("\\s+", ""));
 
         hashMap.put("seat_number", seatText.getText().toString());
 
@@ -246,5 +262,14 @@ public class FlightFragment extends Fragment implements BlockingStep {
     @Override
     public void onBackClicked(StepperLayout.OnBackClickedCallback callback) {
         callback.goToPrevStep();
+    }
+
+    public static boolean isNumeric(String str) {
+        try {
+            Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }

@@ -8,13 +8,19 @@
         android:id="@+id/homeFragment"
         android:name="com.example.hbc.HomeFragment"
         android:label="Home"
-        tools:layout="@layout/fragment_home" >
+        tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_homeFragment_to_monitoringFragment"
             app:destination="@id/monitoringFragment" />
         <action
             android:id="@+id/action_homeFragment_to_allContactsFragment2"
             app:destination="@id/allContactsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_prescriptionsFragment2"
+            app:destination="@id/prescriptionsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_allFlightsFragment"
+            app:destination="@id/allFlightsFragment" />
     </fragment>
     <fragment
         android:id="@+id/monitoringFragment"
@@ -24,8 +30,8 @@
     <fragment
         android:id="@+id/allContactsFragment"
         android:name="com.example.hbc.AllContactsFragment"
-        android:label="Contact Tracing"
-        tools:layout="@layout/fragment_all_contacts" >
+        android:label="My Contacts"
+        tools:layout="@layout/fragment_all_contacts">
         <action
             android:id="@+id/action_allContactsFragment2_to_addContactsFragment"
             app:destination="@id/addContactsFragment" />
@@ -35,4 +41,39 @@
         android:name="com.example.hbc.AddContactsFragment"
         android:label="Add Contact"
         tools:layout="@layout/fragment_add_contacts" />
+    <fragment
+        android:id="@+id/prescriptionsFragment"
+        android:name="com.example.hbc.PrescriptionsFragment"
+        android:label="My Prescriptions"
+        tools:layout="@layout/fragment_prescriptions">
+        <action
+            android:id="@+id/viewPrescriptionAction"
+            app:destination="@id/prescriptionDetailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/allFlightsFragment"
+        android:name="com.example.hbc.AllFlightsFragment"
+        android:label="My Flights"
+        tools:layout="@layout/fragment_all_flights">
+        <action
+            android:id="@+id/action_allFlightsFragment_to_addFlightsFragment"
+            app:destination="@id/addFlightsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/addFlightsFragment"
+        android:name="com.example.hbc.AddFlightsFragment"
+        android:label="Add Flight"
+        tools:layout="@layout/fragment_add_flights" />
+    <fragment
+        android:id="@+id/prescriptionDetailsFragment"
+        android:name="com.example.hbc.PrescriptionDetailsFragment"
+        android:label="{title}"
+        tools:layout="@layout/fragment_prescription_details">
+        <argument
+            android:name="prescription_id"
+            app:argType="integer" />
+        <argument
+            android:name="title"
+            app:argType="string" />
+    </fragment>
 </navigation>

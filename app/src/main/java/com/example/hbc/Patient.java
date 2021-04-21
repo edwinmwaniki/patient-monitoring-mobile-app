@@ -10,6 +10,12 @@ public class Patient {
     String patient_dob;
     String patient_geolocation;
 
+    public Long getDate_registered() {
+        return date_registered;
+    }
+
+    Long date_registered;
+
     public String getCurrent_status() {
         return current_status;
     }
@@ -18,7 +24,7 @@ public class Patient {
     int patient_hcw_approved;
 
 
-    public Patient(int patient_id, String patient_f_name, String patient_l_name, String patient_email, String patient_phone_code, String patient_phone_num, String patient_dob, String patient_geolocation, String current_status, int patient_hcw_approved) {
+    public Patient(int patient_id, String patient_f_name, String patient_l_name, String patient_email, String patient_phone_code, String patient_phone_num, String patient_dob, String patient_geolocation, String current_status, int patient_hcw_approved, long date_registered) {
         this.patient_id = patient_id;
         this.patient_f_name = patient_f_name;
         this.patient_l_name = patient_l_name;
@@ -29,6 +35,7 @@ public class Patient {
         this.patient_geolocation = patient_geolocation;
         this.patient_hcw_approved = patient_hcw_approved;
         this.current_status = current_status;
+        this.date_registered = date_registered;
     }
 
     public int getPatient_id() {

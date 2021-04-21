@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/refresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorGreyBackground"
     tools:context=".HomeFragment">
 
     <ScrollView
@@ -12,36 +15,223 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/login_gradient"
-            android:gravity="center"
-            android:layout_margin="10dp"
-            android:orientation="horizontal"
-            android:padding="25dp">
+            android:orientation="vertical">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="start"
-                android:orientation="vertical">
+                android:layout_margin="10dp"
+                android:background="@drawable/login_gradient"
+                android:baselineAligned="false"
+                android:gravity="center"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Your Status is"
-                    android:textColor="#FFFFFF"
-                    android:textSize="20sp" />
+                    android:layout_margin="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:gravity="start"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/status_text"
-                    android:layout_width="wrap_content"
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Your Status is"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/status_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="Suspected"
+                        android:textColor="@color/colorWhite"
+                        android:textSize="27sp" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Positive"
-                    android:textColor="#FFFFFF"
-                    android:textSize="35sp" />
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="10dp"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:orientation="vertical">
 
+                    <TextView
+                        android:id="@+id/patientNameText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Edwin Mwaniki"
+                        android:maxLines="1"
+                        android:textColor="@color/colorAccent"
+                        android:textSize="18sp" />
 
+                    <TextView
+                        android:id="@+id/patientRegDateText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="Registered on 06/04/2021"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                        android:textColor="@color/colorAccent"
+                        android:textSize="10sp" />
+                </LinearLayout>
             </LinearLayout>
+
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                android:background="@color/colorWhite">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ProgressBar
+                        android:id="@+id/monitoringProgressBar"
+                        style="@style/CircularDeterminateProgressBar"
+                        android:layout_width="130dp"
+                        android:layout_height="130dp"
+                        android:textAlignment="center"
+                        tools:progress="60" />
+
+                    <TextView
+                        android:id="@+id/monitoring_progress_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                        android:textColor="@color/colorBlack"
+                        tools:text="Day 13 of 14" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical|end"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                    android:textColor="@color/colorBlack"
+                    android:text="My Progress" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/temperature_widget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                android:background="@color/colorWhite"
+                android:orientation="horizontal"
+                android:padding="20dp"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="20dp">
+
+                    <TextView
+                        android:layout_width="90dp"
+                        android:layout_height="90dp"
+                        android:background="@drawable/circle_widget" />
+
+                    <ImageView
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="widget icon"
+                        android:gravity="center"
+                        android:src="@drawable/ic_priority_high_black_24dp"
+                        app:tint="@color/colorBlack" />
+                </FrameLayout>
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/temperature_widget_btn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/outline_button"
+                        android:text="Enter Now"
+                        android:textColor="@color/colorAccent" />
+
+                    <TextView
+                        android:id="@+id/temperature_widget_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_above="@id/temperature_widget_btn"
+                        android:text="You have not entered your morning temperature"
+                        android:textColor="@color/colorBlack" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/monitoring_widget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="20dp"
+                android:background="@color/colorWhite"
+                android:orientation="horizontal"
+                android:padding="20dp"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="20dp">
+
+                    <TextView
+                        android:layout_width="90dp"
+                        android:layout_height="90dp"
+                        android:background="@drawable/circle_widget" />
+
+                    <ImageView
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="widget icon"
+                        android:gravity="center"
+                        android:src="@drawable/ic_device_thermostat_24px" />
+                </FrameLayout>
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:id="@+id/symptoms_widget_btn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/outline_button"
+                        android:text="Enter Now"
+                        android:textColor="@color/colorAccent" />
+
+                    <TextView
+                        android:id="@+id/symptoms_widget_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_above="@id/symptoms_widget_btn"
+                        android:text="You have not entered your morning temperature"
+                        android:textColor="@color/colorBlack" />
+                </RelativeLayout>
+            </LinearLayout>
+
         </LinearLayout>
 
     </ScrollView>
@@ -58,7 +248,7 @@
             android:layout_margin="16dp"
             android:contentDescription="Monitoring"
             android:src="@drawable/ic_device_thermostat_24px"
-            android:tint="#FFFFFFFF" />
+            android:tint="@color/colorWhite" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-</FrameLayout>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

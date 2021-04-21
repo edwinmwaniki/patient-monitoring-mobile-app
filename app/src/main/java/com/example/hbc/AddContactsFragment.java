@@ -168,10 +168,14 @@ public class AddContactsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 // TODO Auto-generated method stub
+                Calendar calendar = Calendar.getInstance();
+                calendar.add(Calendar.DAY_OF_YEAR, -14);
+
                 DatePickerDialog datePickerDialog = new DatePickerDialog(getContext(), date, myCalendar
                         .get(Calendar.YEAR), myCalendar.get(Calendar.MONTH),
                         myCalendar.get(Calendar.DAY_OF_MONTH));
                 datePickerDialog.getDatePicker().setMaxDate(new Date().getTime());
+                datePickerDialog.getDatePicker().setMinDate(calendar.getTimeInMillis());
                 datePickerDialog.show();
             }
         });
@@ -260,11 +264,12 @@ public class AddContactsFragment extends Fragment {
         contact_details.put("date_created", strDate);
         myContentValues.put("date_created", date.getTime());
 
-        DateFormat dateFormat2 = new SimpleDateFormat("yyyy-MM-dd");
+        DateFormat dateFormat2 = new SimpleDateFormat("dd/MM/yyyy");
+        DateFormat dateFormat3 = new SimpleDateFormat("yyyy-MM-dd");
         Date dateOfContact;
         try {
             dateOfContact = dateFormat2.parse(contact_details.get("date_of_contact") + "T00:00:00Z");
-            contact_details.put("date_of_contact", dateFormat2.format(dateOfContact));
+            contact_details.put("date_of_contact", dateFormat3.format(dateOfContact));
             myContentValues.put("date_of_contact", dateOfContact.getTime());
         } catch (ParseException e) {
             e.printStackTrace();
@@ -286,7 +291,7 @@ public class AddContactsFragment extends Fragment {
     private void post_contact() {
         get_form_data();
 
-        String url = "https://801e2de7b541.ngrok.io/api/contacts";
+        String url = "https://fa9b25fb319b.ngrok.io/api/contacts";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 
@@ -363,7 +368,7 @@ public class AddContactsFragment extends Fragment {
     }
 
     private void updateLabel() {
-        String myFormat = "yyyy-MM-dd"; //In which you need put here
+        String myFormat = "dd/MM/yyyy"; //In which you need put here
         SimpleDateFormat sdf = new SimpleDateFormat(myFormat, Locale.US);
 
         date_of_contact.setText(sdf.format(myCalendar.getTime()));

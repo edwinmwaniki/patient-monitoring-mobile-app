@@ -15,6 +15,7 @@ public class SharedPreferenceManager {
     private static final String KEY_PATIENT_GEOLOCATION = "keypatientgeo";
     private static final String KEY_PATIENT_APPROVED = "keypatientapproved";
     private static final String KEY_PATIENT_CURRENT_STATUS = "keycurrentstatus";
+    private static final String KEY_PATIENT_REGISTRATION_DATE = "keyregistrationdate";
 
     private static SharedPreferenceManager mInstance;
     private static Context mCtx;
@@ -45,6 +46,7 @@ public class SharedPreferenceManager {
         editor.putString(KEY_PATIENT_GEOLOCATION, patient.getPatient_geolocation());
         editor.putInt(KEY_PATIENT_APPROVED, patient.getPatient_hcw_approved());
         editor.putString(KEY_PATIENT_CURRENT_STATUS, patient.getCurrent_status());
+        editor.putLong(KEY_PATIENT_REGISTRATION_DATE, patient.getDate_registered());
         editor.apply();
     }
 
@@ -55,6 +57,12 @@ public class SharedPreferenceManager {
         editor.apply();
     }
 
+    public void updateGeolocation(String location) {
+        SharedPreferences sharedPreferences = mCtx.getSharedPreferences(SHARED_PREF_NAME, Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putString(KEY_PATIENT_GEOLOCATION, location);
+        editor.apply();
+    }
 
 
     //this method will checker whether user is already logged in or not
@@ -76,7 +84,8 @@ public class SharedPreferenceManager {
                 sharedPreferences.getString(KEY_PATIENT_DOB, null),
                 sharedPreferences.getString(KEY_PATIENT_GEOLOCATION, null),
                 sharedPreferences.getString(KEY_PATIENT_CURRENT_STATUS, null),
-                sharedPreferences.getInt(KEY_PATIENT_APPROVED, -1)
+                sharedPreferences.getInt(KEY_PATIENT_APPROVED, -1),
+                sharedPreferences.getLong(KEY_PATIENT_REGISTRATION_DATE, 0)
         );
     }
 

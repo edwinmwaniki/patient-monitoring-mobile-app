@@ -50,7 +50,7 @@ public class ContactListAdapter extends ArrayAdapter<AllContactsFragment.MyConta
         holder.phoneTxt.setText(myContact.getContact_phone());
         holder.placeTxt.setText(myContact.getPlace_of_contact());
 
-        String dateString = new SimpleDateFormat("dd/MM/yyyy", Locale.UK).format(new Date(myContact.getDate_of_contact()));
+        String dateString = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date(myContact.getDate_of_contact()));
         dateString = "on " + dateString;
 
         holder.dateTxt.setText(dateString);

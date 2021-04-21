@@ -9,12 +9,16 @@
         android:title="Monitoring" />
 
     <item
-        android:id="@+id/prescriptions"
+        android:id="@+id/prescriptionsFragment"
         android:title="My Prescriptions" />
 
     <item
         android:id="@+id/allContactsFragment"
         android:title="Contact Tracing" />
+
+    <item
+        android:id="@+id/allFlightsFragment"
+        android:title="Flights" />
 
     <item
         android:id="@+id/emergency"

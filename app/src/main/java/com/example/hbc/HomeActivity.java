@@ -1,20 +1,20 @@
 package com.example.hbc;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.ActionBarDrawerToggle;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.drawerlayout.widget.DrawerLayout;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.NavigationUI;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
+import androidx.navigation.Navigation;
+import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.navigation.NavigationView;
 
@@ -94,7 +94,7 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    private void setupDrawer(){
+    private void setupDrawer() {
         myDToggle = new ActionBarDrawerToggle(this, myDl, R.string.open, R.string.close);
         myDl.addDrawerListener(myDToggle);
         myDToggle.syncState();
@@ -103,6 +103,25 @@ public class HomeActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, myDl);
 
         NavigationUI.setupWithNavController(myNav, navController);
+
+        myNav.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
+            @Override
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
+                if (item.getItemId() == R.id.logout) {
+                    SharedPreferenceManager.getInstance(getApplicationContext()).logout();
+
+                    Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    finish();
+                    startActivity(intent);
+                    return true;
+                }
+
+                NavigationUI.onNavDestinationSelected(item, navController);
+                myDl.closeDrawer(GravityCompat.START);
+                return true;
+            }
+        });
     }
 
     @Override

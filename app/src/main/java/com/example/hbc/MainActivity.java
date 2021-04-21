@@ -139,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
 
 
         //String url = "https://a8e19726e926.ngrok.io/api/patient";
-        String url = String.format("https://6219bf775343.ngrok.io/api/patient/0/%s", URLEncoder.encode(phone, "utf-8"));
+        String url = String.format("https://fa9b25fb319b.ngrok.io/api/patient/0/%s", URLEncoder.encode(phone, "utf-8"));
 
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null, new Response.Listener<JSONArray>() {
@@ -159,9 +159,24 @@ public class MainActivity extends AppCompatActivity {
                         patient_id = jsonobject.getInt("patient_id");
                         patient_registered = jsonobject.getInt("patient_registered");
                         int patient_approval = jsonobject.getInt("patient_hcw_approved");
+                        String patient_status = jsonobject.getString("patient_current_status");
 
-                        if(patient_registered == 1){
+                        if(patient_registered == 1) {
                             Toast.makeText(getApplicationContext(), "This number is already registered", Toast.LENGTH_SHORT).show();
+
+                            if (!patient_status.equalsIgnoreCase("Discharged")) {
+                                //login
+                                Patient patient = new Patient(jsonobject.getInt("patient_id"), jsonobject.getString("patient_f_name"),
+                                        jsonobject.getString("patient_l_name"), jsonobject.getString("patient_email"),
+                                        jsonobject.getString("patient_phone_code"), jsonobject.getString("patient_phone_num"),
+                                        jsonobject.getString("patient_dob"), null,
+                                        jsonobject.getString("patient_current_status"), jsonobject.getInt("patient_hcw_approved"), PrescriptionsFragment.sqlDate_to_Long(jsonobject.getString("patient_date_registered")));
+
+                                SharedPreferenceManager.getInstance(getApplicationContext()).userLogin(patient);
+
+                                finish();
+                                startActivity(new Intent(getApplicationContext(), HomeActivity.class));
+                            }
                         }else {
                             if (patient_id > 0) {
                                 intent.putExtra("patient_id", patient_id);

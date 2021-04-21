@@ -127,7 +127,7 @@ public class StatusFragment extends Fragment implements BlockingStep {
     @Override
     public void onNextClicked(StepperLayout.OnNextClickedCallback callback) {
         if (statusRadio.getCheckedRadioButtonId() == R.id.yes_radio && patient_approved != 1) {
-            new Tools().exceptionToast(getContext(), "You have not yet been approved to begin home based care.");
+            new Tools().exceptionToast(getContext(), "You have not yet been approved to begin home based care. Please visit a health facility near you for further guidance.");
         } else {
             String[] split_phone = phone.split(">>");
             Log.d("_.phone", phone);

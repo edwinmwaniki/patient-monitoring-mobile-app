@@ -45,6 +45,22 @@
                     android:tag="required" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    style="@style/InputLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Difficulty in Breathing or Shortness of Breath" />
+
+                <Spinner
+                    android:id="@+id/difficulty_breathing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:tag="boolean" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
@@ -54,10 +70,10 @@
                     style="@style/InputLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Chills" />
+                    android:text="Chest Pains" />
 
                 <Spinner
-                    android:id="@+id/chills"
+                    android:id="@+id/chest_pains"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:tag="boolean" />
@@ -88,10 +104,10 @@
                     style="@style/InputLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Sore Throat" />
+                    android:text="Chills" />
 
                 <Spinner
-                    android:id="@+id/sore_throat"
+                    android:id="@+id/chills"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:tag="boolean" />
@@ -105,14 +121,15 @@
                     style="@style/InputLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Difficulty in Breathing or Shortness of Breath" />
+                    android:text="Sore Throat" />
 
                 <Spinner
-                    android:id="@+id/difficulty_breathing"
+                    android:id="@+id/sore_throat"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:tag="range" />
+                    android:tag="boolean" />
             </com.google.android.material.textfield.TextInputLayout>
+
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
