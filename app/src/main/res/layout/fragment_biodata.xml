@@ -8,16 +8,22 @@
     tools:context=".BiodataFragment">
 
     <LinearLayout
+        android:id="@+id/biodata"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="10dp"
-        android:layout_marginRight="10dp"
         android:layout_marginTop="20dp"
+        android:layout_marginRight="10dp"
         android:layout_marginBottom="20dp"
         android:background="@drawable/white_filled_background"
-        android:padding="10dp"
-        android:id="@+id/biodata"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Please fill in your personal details below"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -171,9 +177,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:autofillHints=""
-                android:tag="required"
                 android:hint="@string/estate_sublocation_label"
-                android:inputType="textCapWords" />
+                android:inputType="textCapWords"
+                android:tag="required" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -185,9 +191,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:autofillHints=""
-                android:tag="required"
                 android:hint="@string/plot_no_house_no_village_hotel"
-                android:inputType="textCapWords" />
+                android:inputType="textCapWords"
+                android:tag="required" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -200,7 +206,8 @@
                 android:layout_height="wrap_content"
                 android:autofillHints=""
                 android:hint="@string/name_of_contact_person_label"
-                android:inputType="textCapWords" />
+                android:inputType="textCapWords"
+                android:tag="required" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -225,7 +232,8 @@
                     android:layout_height="wrap_content"
                     android:autofillHints=""
                     android:hint="@string/contact_person_phone_label"
-                    android:inputType="phone" />
+                    android:inputType="phone"
+                    android:tag="required" />
             </com.google.android.material.textfield.TextInputLayout>
 
         </LinearLayout>

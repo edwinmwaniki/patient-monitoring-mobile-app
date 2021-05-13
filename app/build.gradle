@@ -1,12 +1,13 @@
 apply plugin: 'com.android.application'
 apply plugin: "androidx.navigation.safeargs"
+apply plugin: 'com.google.gms.google-services'
 
 android {
     compileSdkVersion 29
 
     defaultConfig {
-        applicationId "com.example.hbc"
-        minSdkVersion 21
+        applicationId "com.edwin.hbc"
+        minSdkVersion 23
         targetSdkVersion 29
         versionCode 1
         versionName "1.0"
@@ -20,10 +21,15 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+
+    applicationVariants.all { variant ->
+        variant.resValue "string", "versionName", variant.versionName
+    }
 }
 
 dependencies {
-    def nav_version = "2.3.4"
+    implementation 'androidx.preference:preference:1.1.1'
+    def nav_version = "2.3.5"
 
     implementation fileTree(dir: "libs", include: ["*.jar"])
     implementation 'androidx.appcompat:appcompat:1.2.0'
@@ -49,5 +55,20 @@ dependencies {
     androidTestImplementation "androidx.navigation:navigation-testing:$nav_version"
 
     // Jetpack Compose Integration
-    implementation "androidx.navigation:navigation-compose:1.0.0-alpha09"
+    implementation "androidx.navigation:navigation-compose:1.0.0-alpha10"
+
+    implementation 'com.amirarcane.lock-screen:lockscreen:2.0.0'
+
+    //firebase
+    implementation platform('com.google.firebase:firebase-bom:27.1.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation "com.google.firebase:firebase-messaging:21.1.0"
+
+    //dialog
+    implementation 'com.orhanobut:dialogplus:1.11@aar'
+
+    //tap target view
+    implementation 'com.getkeepsafe.taptargetview:taptargetview:1.13.2'
+
+
 }

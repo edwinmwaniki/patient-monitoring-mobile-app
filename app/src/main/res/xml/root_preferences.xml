@@ -1,0 +1,26 @@
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory app:title="Notifications">
+
+        <SwitchPreferenceCompat
+            app:key="email_toggle"
+            app:title="Email notifications"
+            app:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            app:key="sms_toggle"
+            app:title="SMS notifications"
+            android:defaultValue="true" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/app_name">
+        <PreferenceScreen
+            android:key="version"
+            android:summary="@string/versionName"
+            android:title="Version" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

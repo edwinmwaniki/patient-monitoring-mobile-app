@@ -1,28 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:icon="@drawable/ic_home_black_24dp"
         android:id="@+id/homeFragment"
         android:title="Home" />
 
     <item
+        android:icon="@drawable/ic_device_thermostat_24px"
         android:id="@+id/monitoringFragment"
         android:title="Monitoring" />
 
     <item
+        android:icon="@drawable/ic_medication_black_24dp"
         android:id="@+id/prescriptionsFragment"
         android:title="My Prescriptions" />
 
     <item
+        android:icon="@drawable/ic_social_distance_black_24dp"
         android:id="@+id/allContactsFragment"
         android:title="Contact Tracing" />
 
     <item
+        android:icon="@drawable/ic_flight_black_24dp"
         android:id="@+id/allFlightsFragment"
         android:title="Flights" />
 
     <item
-        android:id="@+id/emergency"
-        android:title="Emergency" />
+        android:icon="@drawable/ic_settings_black_24dp"
+        android:id="@+id/settingsFragment"
+        android:title="Settings" />
+
 
     <item
         android:id="@+id/logout"

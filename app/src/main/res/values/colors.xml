@@ -6,5 +6,6 @@
 
     <color name="colorWhite">#FFFFFF</color>
     <color name="colorBlack">#000000</color>
+    <color name="colorDarkGrey">#2B2B2B</color>
     <color name="colorGreyBackground">#EBEBEB</color>
 </resources>

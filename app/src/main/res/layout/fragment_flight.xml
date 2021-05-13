@@ -16,6 +16,13 @@
         android:padding="10dp"
         android:orientation="vertical">
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Please answer the question below to help in contact tracing"
+            android:layout_margin="10dp"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
         <RadioGroup
             android:id="@+id/flight_radio_group"
             android:layout_width="match_parent"

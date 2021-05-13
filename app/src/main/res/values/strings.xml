@@ -7,7 +7,7 @@
     <string name="yes_string">Yes</string>
     <string name="no_string">No</string>
     <string name="status_question_string">Are you currently confirmed Positive(+) for COVID-19?</string>
-    <string name="flight_question_string">Have you travelled on an international flight within the last fourteen(14) days?</string>
+    <string name="flight_question_string">Have you travelled on an international or domestic flight within the last fourteen(14) days?</string>
     <string name="airline_string_label">Airline</string>
     <string name="flight_number_string_label">Flight Number</string>
     <string name="seat_number_string_label">Seat Number</string>
@@ -17,13 +17,13 @@
     <string name="gender_label">Gender</string>
     <string name="male_label">Male</string>
     <string name="female_label">Female</string>
-    <string name="name_of_contact_person_label">Name of Contact Person/Next of Kin</string>
+    <string name="name_of_contact_person_label">Next of Kin Name</string>
     <string name="county_of_residence_label">County of Residence</string>
     <string name="estate_sublocation_label">Estate/Sublocation</string>
     <string name="plot_no_house_no_village_hotel">Plot No./House No./Village/Hotel</string>
     <string name="email_address_label">Email Address</string>
     <string name="comorbidities_label">List all medical conditions or chronic illnesses you may be suffering from</string>
-    <string name="contact_person_phone_label">Contact Person Phone</string>
+    <string name="contact_person_phone_label">Next of Kin Phone</string>
     <string name="arrival_date_label">Arrival Date</string>
     <string name="date_of_birth_label">Date of Birth</string>
     <string name="country_of_residence_label">Nationality</string>
@@ -172,4 +172,18 @@
         "For example, position the FAB to one side of stream of a cards so the FAB won’t interfere "
         "when a user tries to pick up one of cards.\n\n"
     </string>
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
 </resources>

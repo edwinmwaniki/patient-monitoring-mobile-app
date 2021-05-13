@@ -6,7 +6,7 @@
     app:startDestination="@id/homeFragment">
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.hbc.HomeFragment"
+        android:name="com.edwin.hbc.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home">
         <action
@@ -21,15 +21,18 @@
         <action
             android:id="@+id/action_homeFragment_to_allFlightsFragment"
             app:destination="@id/allFlightsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_settingsFragment"
+            app:destination="@id/settingsFragment" />
     </fragment>
     <fragment
         android:id="@+id/monitoringFragment"
-        android:name="com.example.hbc.MonitoringFragment"
+        android:name="com.edwin.hbc.MonitoringFragment"
         android:label="Monitoring"
         tools:layout="@layout/fragment_monitoring" />
     <fragment
         android:id="@+id/allContactsFragment"
-        android:name="com.example.hbc.AllContactsFragment"
+        android:name="com.edwin.hbc.AllContactsFragment"
         android:label="My Contacts"
         tools:layout="@layout/fragment_all_contacts">
         <action
@@ -38,12 +41,12 @@
     </fragment>
     <fragment
         android:id="@+id/addContactsFragment"
-        android:name="com.example.hbc.AddContactsFragment"
+        android:name="com.edwin.hbc.AddContactsFragment"
         android:label="Add Contact"
         tools:layout="@layout/fragment_add_contacts" />
     <fragment
         android:id="@+id/prescriptionsFragment"
-        android:name="com.example.hbc.PrescriptionsFragment"
+        android:name="com.edwin.hbc.PrescriptionsFragment"
         android:label="My Prescriptions"
         tools:layout="@layout/fragment_prescriptions">
         <action
@@ -52,7 +55,7 @@
     </fragment>
     <fragment
         android:id="@+id/allFlightsFragment"
-        android:name="com.example.hbc.AllFlightsFragment"
+        android:name="com.edwin.hbc.AllFlightsFragment"
         android:label="My Flights"
         tools:layout="@layout/fragment_all_flights">
         <action
@@ -61,12 +64,12 @@
     </fragment>
     <fragment
         android:id="@+id/addFlightsFragment"
-        android:name="com.example.hbc.AddFlightsFragment"
+        android:name="com.edwin.hbc.AddFlightsFragment"
         android:label="Add Flight"
         tools:layout="@layout/fragment_add_flights" />
     <fragment
         android:id="@+id/prescriptionDetailsFragment"
-        android:name="com.example.hbc.PrescriptionDetailsFragment"
+        android:name="com.edwin.hbc.PrescriptionDetailsFragment"
         android:label="{title}"
         tools:layout="@layout/fragment_prescription_details">
         <argument
@@ -76,4 +79,8 @@
             android:name="title"
             app:argType="string" />
     </fragment>
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.edwin.hbc.SettingsFragment"
+        android:label="Settings" />
 </navigation>
