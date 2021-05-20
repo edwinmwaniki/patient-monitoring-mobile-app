@@ -27,4 +27,6 @@ public class MyNotificationPublisher extends BroadcastReceiver {
         notificationManager.notify(id, notification);
         //notificationManager.cancelAll();
     }
+
+
 }

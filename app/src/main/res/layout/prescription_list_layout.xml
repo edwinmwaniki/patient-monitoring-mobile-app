@@ -32,7 +32,8 @@
                 android:layout_height="wrap_content"
                 android:maxLines="2"
                 app:drawableTint="@color/colorAccent"
-                android:textColor="@color/colorAccent"
+                android:drawablePadding="5dp"
+                android:textColor="@color/colorDarkGrey"
                 android:text="1 capsule, 2 times a day"
                 app:drawableStartCompat="@drawable/ic_medication_black_24dp" />
 
@@ -40,7 +41,8 @@
                 android:id="@+id/prescription_duration"
                 android:layout_width="match_parent"
                 app:drawableTint="@color/colorAccent"
-                android:textColor="@color/colorAccent"
+                android:drawablePadding="5dp"
+                android:textColor="@color/colorDarkGrey"
                 android:layout_height="wrap_content"
                 android:text="Take for 3 Days"
                 app:drawableStartCompat="@drawable/ic_pending_actions_black_24dp" />
@@ -62,7 +64,8 @@
                 style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="30dp"
-                android:progress="1"
+                android:progressTint="@color/colorAccent"
+                android:progress="30"
                 android:textAlignment="center" />
 
             <TextView

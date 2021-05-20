@@ -168,7 +168,7 @@ public class AddFlightsFragment extends Fragment {
                 if (validate_form() && validate_seat_number()) {
                     get_form_data();
                 } else {
-                    Toast.makeText(getContext(), "Please complete all the required fields correctly.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), "Please complete all the required fields correctly.", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -213,7 +213,7 @@ public class AddFlightsFragment extends Fragment {
 
     private void post_flight() {
 
-        String url = "https://86c1b02c528b.ngrok.io/api/flights";
+        String url = "https://193fcc40b094.ngrok.io/api/flights";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 
@@ -225,7 +225,7 @@ public class AddFlightsFragment extends Fragment {
                 stopLoader();
 
                 Log.d("response__", String.valueOf(response));
-                Toast.makeText(getContext(), "Flight information posted successfully.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Flight information posted successfully.", Toast.LENGTH_SHORT).show();
 
                 new Mark_synced().execute();
 
@@ -239,7 +239,7 @@ public class AddFlightsFragment extends Fragment {
                 String errMsg = "Unknown error.";
 
                 if (error instanceof NetworkError) {
-                    Toast.makeText(getContext(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getActivity(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
 
                 } else {
                     NetworkResponse response = error.networkResponse;
@@ -251,14 +251,14 @@ public class AddFlightsFragment extends Fragment {
 
                         switch (statusCode) {
                             case 404:
-                                Toast.makeText(getContext(), "Not found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Not found", Toast.LENGTH_SHORT).show();
                                 break;
                             default:
-                                Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                                 break;
                         }
                     } else {
-                        Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                     }
                 }
 

@@ -145,7 +145,7 @@
                     android:id="@+id/fatigue"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:tag="range" />
+                    android:tag="boolean" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout

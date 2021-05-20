@@ -3,25 +3,34 @@ package com.edwin.hbc;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.os.Bundle;
 import android.telephony.PhoneNumberUtils;
 import android.text.TextUtils;
+import android.util.Base64;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.android.volley.AuthFailureError;
+import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.NetworkError;
 import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
@@ -33,6 +42,9 @@ import com.google.i18n.phonenumbers.NumberParseException;
 import com.google.i18n.phonenumbers.PhoneNumberUtil;
 import com.google.i18n.phonenumbers.Phonenumber;
 import com.hbb20.CountryCodePicker;
+import com.orhanobut.dialogplus.DialogPlus;
+import com.orhanobut.dialogplus.OnClickListener;
+import com.orhanobut.dialogplus.ViewHolder;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -40,6 +52,8 @@ import org.json.JSONObject;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -51,6 +65,8 @@ public class MainActivity extends AppCompatActivity {
     CountryCodePicker country;
     ViewPager viewPager;
     LinearLayout progress;
+    Patient patient;
+    String country_iso;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,7 +76,8 @@ public class MainActivity extends AppCompatActivity {
 
         if (SharedPreferenceManager.getInstance(this).isLoggedIn()) {
             finish();
-            Intent intent = new Intent(this, HomeActivity.class);
+            //Intent intent = new Intent(this, HomeActivity.class);
+            Intent intent = new Intent(this, LockScreenActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         }
@@ -83,21 +100,39 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String countryCode = country.getSelectedCountryNameCode();
+                String countryCodeNum = country.getSelectedCountryCodeWithPlus();
+                country_iso = countryCode;
 
                 if (!TextUtils.isEmpty(phoneTxt.getText()) && validate_phone_number(phoneTxt.getText().toString(), countryCode) != null) {
-                    try {
-                        api_query_phone(validate_phone_number(phoneTxt.getText().toString(), countryCode));
-                    } catch (UnsupportedEncodingException e) {
-                        e.printStackTrace();
-                    }
+                    //api_query_phone(validate_phone_number(phoneTxt.getText().toString(), countryCode));
+                    minimise_keyboard(MainActivity.this);
+                    warning_dialog(MainActivity.this, R.layout.general_dialog, "Confirm", "We will be verifying the phone number " + countryCodeNum + phoneTxt.getText().toString(), R.drawable.ic_error_black_24dp, true);
+
                 } else {
                     phoneTxt.setError("Please enter a valid phone number for " + country.getSelectedCountryEnglishName());
                     phoneTxt.requestFocus();
                 }
-
-
             }
         });
+
+        /*PackageInfo info;
+        try {
+            info = getPackageManager().getPackageInfo("com.edwin.hbc", PackageManager.GET_SIGNATURES);
+            for (Signature signature : info.signatures) {
+                MessageDigest md;
+                md = MessageDigest.getInstance("SHA");
+                md.update(signature.toByteArray());
+                String something = new String(Base64.encode(md.digest(), 0));
+                //String something = new String(Base64.encodeBytes(md.digest()));
+                Log.e("hash key", something);
+            }
+        } catch (PackageManager.NameNotFoundException e1) {
+            Log.e("name not found", e1.toString());
+        } catch (NoSuchAlgorithmException e) {
+            Log.e("no such an algorithm", e.toString());
+        } catch (Exception e) {
+            Log.e("exception", e.toString());
+        }*/
 
 
     }
@@ -140,7 +175,7 @@ public class MainActivity extends AppCompatActivity {
 
 
         //String url = "https://a8e19726e926.ngrok.io/api/patient";
-        String url = String.format("https://86c1b02c528b.ngrok.io/api/patient/0/%s", URLEncoder.encode(phone, "utf-8"));
+        String url = String.format("https://193fcc40b094.ngrok.io/api/patient/0/%s", URLEncoder.encode(phone, "utf-8"));
 
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null, new Response.Listener<JSONArray>() {
@@ -164,35 +199,23 @@ public class MainActivity extends AppCompatActivity {
 
                         if (patient_registered == 1) {
 
-                            if (!patient_status.equalsIgnoreCase("Discharged") && !patient_status.equalsIgnoreCase("Admitted")) {
-                                //TODO: Send verification text
-                                //login
-                                Patient patient = new Patient(jsonobject.getInt("patient_id"), jsonobject.getString("patient_f_name"),
-                                        jsonobject.getString("patient_l_name"), jsonobject.getString("patient_email"),
-                                        jsonobject.getString("patient_phone_code"), jsonobject.getString("patient_phone_num"),
-                                        jsonobject.getString("patient_dob"), null,
-                                        jsonobject.getString("patient_current_status"), jsonobject.getInt("patient_hcw_approved"),
-                                        PrescriptionsFragment.sqlDate_to_Long(jsonobject.getString("patient_date_registered")),
-                                        null, null, jsonobject.getInt("patient_pending"));
-
-                                SharedPreferenceManager.getInstance(getApplicationContext()).userLogin(patient);
-
-                                Toast.makeText(getApplicationContext(), "Welcome back " + jsonobject.getString("patient_f_name"), Toast.LENGTH_SHORT).show();
-
-                                finish();
-                                startActivity(new Intent(getApplicationContext(), HomeActivity.class));
-                            } else {
+                            if (patient_status.equalsIgnoreCase("Discharged") || patient_status.equalsIgnoreCase("Admitted")) {
                                 Toast.makeText(getApplicationContext(), "This number is already registered.", Toast.LENGTH_SHORT).show();
+                            } else {
+
+                                Intent verificationIntent = new Intent(getApplicationContext(), VerificationActivity.class);
+                                verificationIntent.putExtra("phone", phone);
+                                verificationIntent.putExtra("country", country_iso);
+                                verificationIntent.putExtra("country_code", country.getSelectedCountryCode());
+                                startActivity(verificationIntent);
                             }
 
 
                         } else {
-                            if (patient_id > 0) {
-                                intent.putExtra("patient_id", patient_id);
-                                intent.putExtra("patient_approval", patient_approval);
-                            }
-
-                            startActivity(intent);
+                            Intent verificationIntent = new Intent(getApplicationContext(), VerificationActivity.class);
+                            verificationIntent.putExtra("phone", phone);
+                            verificationIntent.putExtra("country", country_iso);
+                            startActivity(verificationIntent);
                         }
 
 
@@ -201,18 +224,7 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                 }
-
-                /*try {
-                    int patient_id = response.getInt("patient_id");
-                    Log.d("patient_id", String.valueOf(patient_id));
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }*/
-
-
             }
-
-
         }, new Response.ErrorListener() {
             @Override
             public void onErrorResponse(VolleyError error) {
@@ -227,7 +239,8 @@ public class MainActivity extends AppCompatActivity {
                 } else if (error instanceof TimeoutError) {
                     //new patient
                     //TODO: Send verification text
-                    startActivity(intent);
+
+                    //startActivity(intent);
                 } else {
                     NetworkResponse response = error.networkResponse;
 
@@ -240,7 +253,7 @@ public class MainActivity extends AppCompatActivity {
                                 Toast.makeText(MainActivity.this, "Server not found", Toast.LENGTH_SHORT).show();
                                 break;
                             case 204: //new patient
-                                startActivity(intent);
+                                //startActivity(intent);
                                 break;
                             default:
                                 Toast.makeText(MainActivity.this, "Unknown error", Toast.LENGTH_SHORT).show();
@@ -272,7 +285,11 @@ public class MainActivity extends AppCompatActivity {
                         if (response.statusCode == 204) {
                             //new patient
                             //TODO: Send verification text
-                            startActivity(intent);
+                            Intent verificationIntent = new Intent(getApplicationContext(), VerificationActivity.class);
+                            verificationIntent.putExtra("phone", phone);
+                            verificationIntent.putExtra("country", country_iso);
+                            startActivity(verificationIntent);
+                            //startActivity(intent);
                         }
                     }
                 } catch (UnsupportedEncodingException e) {
@@ -282,6 +299,11 @@ public class MainActivity extends AppCompatActivity {
             }
 
         };
+
+        request.setRetryPolicy(new DefaultRetryPolicy(
+                0,
+                DefaultRetryPolicy.DEFAULT_MAX_RETRIES,
+                DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
 
         MySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
         startLoader();
@@ -326,6 +348,63 @@ public class MainActivity extends AppCompatActivity {
         if (currentFocusedView != null) {
             inputManager.hideSoftInputFromWindow(currentFocusedView.getWindowToken(), InputMethodManager.HIDE_NOT_ALWAYS);
         }
+    }
+
+    public void warning_dialog(final Context context, int layout, String title, String content, int icon, Boolean cancellable) {
+        Boolean returnValue = false;
+        ViewHolder viewHolder = new ViewHolder(layout);
+
+        final DialogPlus dialog = DialogPlus.newDialog(context)
+                .setExpanded(false)  // This will enable the expand feature, (similar to android L share dialog)
+                .setGravity(Gravity.CENTER)
+                .setContentHolder(viewHolder)
+                .setCancelable(cancellable)
+                .setHeader(R.layout.dialog_header)
+                .setFooter(R.layout.dialog_footer)
+                .setOnClickListener(new OnClickListener() {
+                    @Override
+                    public void onClick(DialogPlus dialog, View view) {
+                        if (view.getId() == R.id.footer_close_button) {
+                            dialog.dismiss();
+                        } else if (view.getId() == R.id.footer_confirm_button) {
+                            String countryCode = country.getSelectedCountryNameCode();
+                            try {
+                                api_query_phone(validate_phone_number(phoneTxt.getText().toString(), countryCode));
+                            } catch (UnsupportedEncodingException e) {
+                                e.printStackTrace();
+                            }
+                            dialog.dismiss();
+                        }
+                    }
+                })
+                .create();
+
+
+        //set title
+
+        ViewHolder headerHolder = new ViewHolder(R.layout.dialog_header);
+        TextView titleView = dialog.getHeaderView().findViewById(R.id.dialog_header_title);
+        titleView.setText(title);
+
+        Button closeButton = dialog.getFooterView().findViewById(R.id.footer_close_button);
+        closeButton.setText("Cancel");
+
+        Button confirmButton = dialog.getFooterView().findViewById(R.id.footer_confirm_button);
+        confirmButton.setText("Continue");
+
+        //set text
+        TextView contentText = dialog.getHolderView().findViewById(R.id.dialog_content_text);
+        if (content != null) {
+            contentText.setText(content);
+        }
+
+        //set icon
+        if (icon > 0) {
+            RelativeLayout dialog_icon = dialog.getHolderView().findViewById(R.id.dialog_icon);
+            dialog_icon.setBackground(ResourcesCompat.getDrawable(getResources(), icon, context.getTheme()));
+        }
+
+        dialog.show();
     }
 
 

@@ -121,14 +121,16 @@ public class MonitoringFragment extends Fragment {
         Log.d("last_submit", String.valueOf(last_submit));
 
         if (DateUtils.isToday(last_submit)) {
-            Toast.makeText(getContext(), "You have already submitted today's symptoms.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getActivity(), "You have already submitted today's symptoms.", Toast.LENGTH_SHORT).show();
             getActivity().onBackPressed();
+            //getActivity().getFragmentManager().beginTransaction().remove(MonitoringFragment.this).commit();
 
         } else if (hours_elapsed < 8) {
             int remaining = 8 - hours_elapsed;
             String msg = "You need to wait at least 8 hours between submissions. " + remaining + " hours remaining.";
-            Toast.makeText(getContext(), msg, Toast.LENGTH_LONG).show();
+            Toast.makeText(getActivity(), msg, Toast.LENGTH_LONG).show();
             getActivity().onBackPressed();
+            //getActivity().getFragmentManager().beginTransaction().remove(this).commit();
         }
 
         if (myDBHelper == null) {
@@ -165,7 +167,7 @@ public class MonitoringFragment extends Fragment {
                 if (validate_form()) {
                     post_daily_symptoms();
                 } else {
-                    Toast.makeText(getContext(), "Please complete all the required fields.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), "Please complete all the required fields.", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -264,25 +266,22 @@ public class MonitoringFragment extends Fragment {
     }
 
     private void post_daily_symptoms() {
-        get_form_data();
+        get_form_data(); //get user entered data in the form of an object
 
-        String url = "https://86c1b02c528b.ngrok.io/api/monitoring";
+        String url = "https://193fcc40b094.ngrok.io/api/monitoring"; //URL to the API endpoint on the server
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 
-        url += "/" + myPatient.getPatient_id();
-
-        Log.d("symptoms", String.valueOf(symptoms));
+        url += "/" + myPatient.getPatient_id(); //append patient ID to URL
 
         StringRequest request = new StringRequest(Request.Method.POST, url, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
                 stopLoader();
 
-                Log.d("response__", String.valueOf(response));
-                Toast.makeText(getContext(), "Symptoms posted successfully.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Symptoms posted successfully.", Toast.LENGTH_SHORT).show();
 
-                new Save_to_DB().execute();
+                new Save_to_DB().execute(); //save symptoms to local DB
             }
 
 
@@ -290,10 +289,11 @@ public class MonitoringFragment extends Fragment {
             @Override
             public void onErrorResponse(VolleyError error) {
                 stopLoader();
+
                 String errMsg = "Unknown error.";
 
                 if (error instanceof NetworkError) {
-                    Toast.makeText(getContext(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getActivity(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
 
                 } else {
                     NetworkResponse response = error.networkResponse;
@@ -305,14 +305,14 @@ public class MonitoringFragment extends Fragment {
 
                         switch (statusCode) {
                             case 404:
-                                Toast.makeText(getContext(), "Not found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Not found", Toast.LENGTH_SHORT).show();
                                 break;
                             default:
-                                Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                                 break;
                         }
                     } else {
-                        Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                     }
                 }
 

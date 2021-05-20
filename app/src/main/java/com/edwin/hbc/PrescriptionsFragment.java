@@ -156,7 +156,7 @@ public class PrescriptionsFragment extends Fragment {
     }
 
     private void get_prescriptions() {
-        String url = "https://86c1b02c528b.ngrok.io/api/prescriptions";
+        String url = "https://193fcc40b094.ngrok.io/api/prescriptions";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 
@@ -207,7 +207,7 @@ public class PrescriptionsFragment extends Fragment {
                 String errMsg = "Unknown error.";
 
                 if (error instanceof NetworkError) {
-                    Toast.makeText(getContext(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getActivity(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
 
                 } else {
                     NetworkResponse response = error.networkResponse;
@@ -219,14 +219,14 @@ public class PrescriptionsFragment extends Fragment {
 
                         switch (statusCode) {
                             case 404:
-                                Toast.makeText(getContext(), "Not found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Not found", Toast.LENGTH_SHORT).show();
                                 break;
                             default:
-                                Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                                 break;
                         }
                     } else {
-                        Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                     }
                 }
 

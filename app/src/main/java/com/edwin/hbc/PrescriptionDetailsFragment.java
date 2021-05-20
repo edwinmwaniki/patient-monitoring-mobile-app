@@ -115,7 +115,7 @@ public class PrescriptionDetailsFragment extends Fragment {
                 calendar.set(Calendar.MINUTE, minute);
 
                 scheduleNotification(getContext(), getNotification("Medication Reminder", "Remember to take " + myPrescriptionDosage + " of " + myPrescriptionName, getContext()), calendar, days_left);
-                Toast.makeText(getContext(), "Reminder set", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Reminder set", Toast.LENGTH_SHORT).show();
             }
         };
 
@@ -135,7 +135,7 @@ public class PrescriptionDetailsFragment extends Fragment {
 
                     timePicker.show();
                 } else {
-                    Toast.makeText(getContext(), "Prescription is already completed.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), "Prescription is already completed.", Toast.LENGTH_SHORT).show();
                 }
             }
         });

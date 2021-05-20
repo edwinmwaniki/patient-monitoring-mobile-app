@@ -70,8 +70,8 @@ public class HomeActivity extends AppCompatActivity {
             return;
         }
 
-        Intent intent = new Intent(this, EnterPinActivity.class);
-        startActivity(intent);
+        /*Intent intent = new Intent(this, EnterPinActivity.class);
+        startActivity(intent);*/
 
         myPatient = SharedPreferenceManager.getInstance(getApplicationContext()).getPatient();
 
@@ -174,9 +174,14 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 if (item.getItemId() == R.id.logout) {
-                    SharedPreferenceManager.getInstance(getApplicationContext()).logout();
+                    /*SharedPreferenceManager.getInstance(getApplicationContext()).logout();
 
                     Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    finish();
+                    startActivity(intent);*/
+
+                    Intent intent = new Intent(getApplicationContext(), LockScreenActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     finish();
                     startActivity(intent);
@@ -268,11 +273,11 @@ public class HomeActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
 
         switch (requestCode) {
-            case REQUEST_CODE:
+            /*case REQUEST_CODE:
                 if (resultCode == EnterPinActivity.RESULT_BACK_PRESSED) {
                     Toast.makeText(HomeActivity.this, "back pressed", Toast.LENGTH_LONG).show();
                 }
-                break;
+                break;*/
         }
     }
 
@@ -287,7 +292,7 @@ public class HomeActivity extends AppCompatActivity {
 
         mytoken.put("fcmtoken", token);
 
-        String url = "https://86c1b02c528b.ngrok.io/api/fcm";
+        String url = "https://193fcc40b094.ngrok.io/api/fcm";
 
         url += "/" + patient_id;
 

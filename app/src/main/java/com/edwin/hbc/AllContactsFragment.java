@@ -131,7 +131,12 @@ public class AllContactsFragment extends Fragment {
         swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
             @Override
             public void onRefresh() {
-                post_pending_contacts();
+
+                if (!pending_contacts.isEmpty()) {
+                    post_pending_contacts();
+                } else {
+                    swipeRefreshLayout.setRefreshing(false);
+                }
             }
         });
 
@@ -263,7 +268,7 @@ public class AllContactsFragment extends Fragment {
     private void post_pending_contacts() {
 
 
-        String url = "https://0cc2b7e954c7.ngrok.io/api/contacts";
+        String url = "https://193fcc40b094.ngrok.io/api/contacts";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 
@@ -282,10 +287,11 @@ public class AllContactsFragment extends Fragment {
                     post_pending_contacts();
                 } else {
                     swipeRefreshLayout.setRefreshing(false);
-                    Toast.makeText(getContext(), "All contacts submitted successfully.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), "All contacts submitted successfully.", Toast.LENGTH_SHORT).show();
 
                     ERROR_COUNT = 0;
                     pending_contacts.clear();
+                    LOOP_COUNT = 0;
 
                     new LoadContacts().execute();
                 }
@@ -302,7 +308,7 @@ public class AllContactsFragment extends Fragment {
                 String errMsg = "Unknown error.";
 
                 if (error instanceof NetworkError) {
-                    Toast.makeText(getContext(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getActivity(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
 
                 } else {
                     NetworkResponse response = error.networkResponse;
@@ -314,18 +320,18 @@ public class AllContactsFragment extends Fragment {
 
                         switch (statusCode) {
                             case 404:
-                                Toast.makeText(getContext(), "Not found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Not found", Toast.LENGTH_SHORT).show();
                                 break;
                             default:
-                                Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                                 break;
                         }
                     } else {
-                        Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                     }
                 }
 
-                Toast.makeText(getContext(), ERROR_COUNT + " contacts could not be submitted. Check your internet connection and refresh.", Toast.LENGTH_LONG).show();
+                Toast.makeText(getActivity(), ERROR_COUNT + " contacts could not be submitted. Check your internet connection and refresh.", Toast.LENGTH_LONG).show();
 
                 //getActivity().onBackPressed();
 

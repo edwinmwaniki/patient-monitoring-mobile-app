@@ -69,7 +69,7 @@
                         android:layout_height="wrap_content"
                         android:maxLines="1"
                         android:text="Edwin Mwaniki"
-                        android:textColor="@color/colorAccent"
+                        android:textColor="@color/colorGreyBackground"
                         android:textSize="18sp" />
 
                     <TextView
@@ -79,7 +79,7 @@
                         android:maxLines="1"
                         android:text="Registered on 06/04/2021"
                         android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                        android:textColor="@color/colorAccent"
+                        android:textColor="@color/colorGreyBackground"
                         android:textSize="10sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -124,8 +124,8 @@
                     android:layout_weight="1"
                     android:paddingStart="0dp"
                     android:paddingEnd="10dp"
-                    android:text="Enter your morning temperature"
-                    android:textColor="@color/colorBlack" />
+                    android:text="You have not entered your morning temperature"
+                    android:textColor="@color/colorWhite" />
 
                 <Button
                     android:id="@+id/temperature_widget_btn"
@@ -134,7 +134,62 @@
                     android:layout_gravity="center_vertical"
                     android:background="@drawable/outline_button"
                     android:text="Enter Now"
-                    android:textColor="@color/colorPrimary" />
+                    android:textColor="@color/colorBlack" />
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/monitoring_widget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@color/colorAccent"
+                android:orientation="horizontal"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginEnd="10dp">
+
+                    <TextView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:background="@drawable/circle_widget" />
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="widget icon"
+                        android:gravity="center"
+                        android:src="@drawable/ic_priority_high_black_24dp"
+                        app:tint="@color/colorWhite" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/monitoring_widget_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="1"
+                    android:paddingStart="0dp"
+                    android:paddingEnd="10dp"
+                    android:text="You have not submitted today's symptoms"
+                    android:textColor="@color/colorWhite" />
+
+                <Button
+                    android:id="@+id/monitoring_widget_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/outline_button"
+                    android:text="Enter Now"
+                    android:textColor="@color/colorBlack" />
 
 
             </LinearLayout>
@@ -147,7 +202,7 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_margin="20dp"
+                    android:layout_margin="10dp"
                     android:layout_weight="1"
                     android:background="@color/colorWhite"
                     android:orientation="horizontal">
@@ -186,11 +241,12 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/prescriptionWidget"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginEnd="20dp"
-                    android:layout_marginBottom="20dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
                     android:background="@color/colorWhite"
                     android:gravity="center_vertical"
                     android:orientation="vertical"
@@ -206,13 +262,25 @@
                         android:textColor="@color/colorDarkGrey" />
 
                     <TextView
+                        android:id="@+id/prescription_num_text"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:layout_margin="10dp"
-                        android:text="2"
+                        android:text="0"
                         android:textAppearance="@style/TextAppearance.AppCompat.Display2"
                         android:textColor="@color/colorPrimary" />
+
+                    <Button
+                        android:id="@+id/prescriptionsBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/red_nofill_button"
+                        android:drawableEnd="@drawable/ic_chevron_right_black_24dp"
+                        android:drawableTint="@color/colorAccent"
+                        android:text="View"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                        android:textColor="@color/colorAccent" />
 
                 </LinearLayout>
 
@@ -226,9 +294,9 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginEnd="20dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginEnd="10dp"
                     android:background="@color/colorWhite"
                     android:orientation="vertical"
                     android:padding="10dp">
@@ -236,10 +304,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:drawablePadding="5dp"
                         android:paddingBottom="10dp"
                         android:text="COVID-19 in Kenya"
                         android:textColor="@color/colorDarkGrey"
-                        android:drawablePadding="5dp"
                         app:drawableStartCompat="@drawable/ic_kenya" />
 
                     <TableLayout
@@ -264,9 +332,10 @@
                                 android:orientation="vertical">
 
                                 <TextView
+                                    android:id="@+id/total_cases_text"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="183,439"
+                                    android:text="164,386"
                                     android:textColor="@color/colorPrimary"
                                     android:textSize="18sp" />
 
@@ -283,9 +352,10 @@
                                 android:orientation="vertical">
 
                                 <TextView
+                                    android:id="@+id/total_deaths_text"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="1,439"
+                                    android:text="2.950"
                                     android:textColor="@color/colorPrimary"
                                     android:textSize="18sp" />
 
@@ -302,9 +372,10 @@
                                 android:orientation="vertical">
 
                                 <TextView
+                                    android:id="@+id/total_recoveries_text"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="83,439"
+                                    android:text="113.120"
                                     android:textColor="@color/colorPrimary"
                                     android:textSize="18sp" />
 
@@ -333,9 +404,10 @@
                                 android:orientation="vertical">
 
                                 <TextView
+                                    android:id="@+id/today_cases_text"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="183,439"
+                                    android:text="410"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="18sp" />
 
@@ -352,9 +424,10 @@
                                 android:orientation="vertical">
 
                                 <TextView
+                                    android:id="@+id/today_deaths_text"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="1,439"
+                                    android:text="22"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="18sp" />
 
@@ -371,9 +444,10 @@
                                 android:orientation="vertical">
 
                                 <TextView
+                                    android:id="@+id/today_recoveries_text"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="83,439"
+                                    android:text="65"
                                     android:textColor="@color/colorAccent"
                                     android:textSize="18sp" />
 

@@ -60,8 +60,6 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
-        getSupportActionBar().hide();
-
         if (SharedPreferenceManager.getInstance(this).isLoggedIn()) {
             finish();
             Intent intent = new Intent(this, HomeActivity.class);
@@ -72,9 +70,11 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
         Bundle bundle = getIntent().getExtras();
         if (bundle != null) {
             phone = bundle.getString("phone");
+
             patientID = bundle.getInt("patient_id");
             patientApproved = bundle.getInt("patient_approval");
         }
+
 
         int startPosition = 0;
 
@@ -177,7 +177,7 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
     }
 
     private void post_patient_data() {
-        String url = "https://86c1b02c528b.ngrok.io/api/patient";
+        String url = "https://193fcc40b094.ngrok.io/api/patient";
 
         if (patientID > 0) {
             url += "/" + patientID;
@@ -222,7 +222,7 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
                     }
 
                     finish();
-                    Intent homeIntent = new Intent(getApplicationContext(), HomeActivity.class);
+                    Intent homeIntent = new Intent(getApplicationContext(), LockScreenActivity.class);
                     homeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                     startActivity(homeIntent);
 

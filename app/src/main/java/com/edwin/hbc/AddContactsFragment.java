@@ -55,7 +55,10 @@ import com.android.volley.VolleyError;
 import com.android.volley.toolbox.StringRequest;
 import com.getkeepsafe.taptargetview.TapTarget;
 import com.getkeepsafe.taptargetview.TapTargetView;
+import com.google.i18n.phonenumbers.NumberParseException;
 import com.google.i18n.phonenumbers.PhoneNumberUtil;
+import com.google.i18n.phonenumbers.Phonenumber;
+import com.hbb20.CountryCodePicker;
 import com.orhanobut.dialogplus.DialogPlus;
 import com.orhanobut.dialogplus.OnClickListener;
 import com.orhanobut.dialogplus.ViewHolder;
@@ -99,7 +102,8 @@ public class AddContactsFragment extends Fragment {
     private LinearLayout progress;
 
     private EditText date_of_contact;
-    private TextView contact_phone;
+    private EditText contact_phone;
+    private CountryCodePicker countryCodePicker;
 
     final Calendar myCalendar = Calendar.getInstance();
 
@@ -226,7 +230,8 @@ public class AddContactsFragment extends Fragment {
 
         });
 
-
+        countryCodePicker = getView().findViewById(R.id.contact_phone_code);
+        countryCodePicker.registerCarrierNumberEditText(contact_phone);
 
         submitBtn = getView().findViewById(R.id.submit_btn);
         submitBtn.setOnClickListener(new View.OnClickListener() {
@@ -235,7 +240,7 @@ public class AddContactsFragment extends Fragment {
                 if (validate_form()) {
                     get_form_data();
                 } else {
-                    Toast.makeText(getContext(), "Please complete all the required fields.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getActivity(), "Please complete all the required fields.", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -247,6 +252,8 @@ public class AddContactsFragment extends Fragment {
                     @Override
                     public void onTargetClick(TapTargetView view) {
                         super.onTargetClick(view);
+                        String contentTxt = "A contact is someone with whom you had face-to-face contact within one meter for more than 15 minutes, or had direct physical contact. This only applies within the last 14 days.";
+                        info_dialog(getContext(), R.layout.general_dialog, "Who is a contact?", contentTxt, R.drawable.ic_help_outline_black_24dp, true);
                     }
                 });
 
@@ -283,6 +290,10 @@ public class AddContactsFragment extends Fragment {
             } else if (myView instanceof Spinner) {
                 contact_details.put(myView.getResources().getResourceEntryName(myView.getId()), String.valueOf((((Spinner) myView).getSelectedItemPosition()) - 1));
                 myContentValues.put(myView.getResources().getResourceEntryName(myView.getId()), String.valueOf((((Spinner) myView).getSelectedItemPosition()) - 1));
+
+            } else if (myView instanceof CountryCodePicker) {
+                contact_details.put(myView.getResources().getResourceEntryName(myView.getId()), String.valueOf(((CountryCodePicker) myView).getSelectedCountryCode()));
+                myContentValues.put(myView.getResources().getResourceEntryName(myView.getId()), String.valueOf(((CountryCodePicker) myView).getSelectedCountryCode()));
             }
         }
 
@@ -311,7 +322,7 @@ public class AddContactsFragment extends Fragment {
 
     private void post_contact() {
 
-        String url = "https://86c1b02c528b.ngrok.io/api/contacts";
+        String url = "https://193fcc40b094.ngrok.io/api/contacts";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 
@@ -323,7 +334,7 @@ public class AddContactsFragment extends Fragment {
                 stopLoader();
 
                 Log.d("response__", String.valueOf(response));
-                Toast.makeText(getContext(), "Contact posted successfully.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Contact posted successfully.", Toast.LENGTH_SHORT).show();
 
                 new Mark_synced().execute();
 
@@ -337,7 +348,7 @@ public class AddContactsFragment extends Fragment {
                 String errMsg = "Unknown error.";
 
                 if (error instanceof NetworkError) {
-                    Toast.makeText(getContext(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getActivity(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
 
                 } else {
                     NetworkResponse response = error.networkResponse;
@@ -349,14 +360,14 @@ public class AddContactsFragment extends Fragment {
 
                         switch (statusCode) {
                             case 404:
-                                Toast.makeText(getContext(), "Not found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Not found", Toast.LENGTH_SHORT).show();
                                 break;
                             default:
-                                Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                                 break;
                         }
                     } else {
-                        Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                     }
                 }
 
@@ -515,7 +526,25 @@ public class AddContactsFragment extends Fragment {
                 phoneNo = cursor.getString(phoneIndex);
                 name = cursor.getString(nameIndex);
 
-                contact_phone.setText(phoneNo);
+                PhoneNumberUtil phoneNumberUtil = PhoneNumberUtil.getInstance();
+
+                try {
+                    Phonenumber.PhoneNumber parsed_phone = phoneNumberUtil.parse(phoneNo, "");
+
+                    if (parsed_phone.hasCountryCode()) {
+                        int countryCode = parsed_phone.getCountryCode();
+                        long national_number = parsed_phone.getNationalNumber();
+
+                        countryCodePicker.setCountryForPhoneCode(countryCode);
+                        contact_phone.setText(String.valueOf(national_number));
+                    } else {
+                        contact_phone.setText(phoneNo);
+                    }
+
+                } catch (NumberParseException e) {
+                    e.printStackTrace();
+                    contact_phone.setText(phoneNo);
+                }
 
             }
 
@@ -578,7 +607,7 @@ public class AddContactsFragment extends Fragment {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         switch (item.getItemId()) {
             case R.id.helpText:
-                String contentTxt = "A contact is someone with whom you had face-to-face contact within one meter for more than 15 minutes, or had direct physical contact. This only within the last 14 days.";
+                String contentTxt = "A contact is someone with whom you had face-to-face contact within one meter for more than 15 minutes, or had direct physical contact. This only applies within the last 14 days.";
                 info_dialog(getContext(), R.layout.general_dialog, "Who is a contact?", contentTxt, R.drawable.ic_help_outline_black_24dp, true);
                 return true;
         }

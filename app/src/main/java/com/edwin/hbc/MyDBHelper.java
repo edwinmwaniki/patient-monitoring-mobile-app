@@ -12,7 +12,7 @@ public class MyDBHelper extends SQLiteOpenHelper {
     public static final String FLIGHTS_TABLE_NAME = "tbl_flights";
     public static final String REMINDERS_TABLE_NAME = "tbl_prescription_reminders";
 
-    public static final int DB_VERSION = 8;
+    public static final int DB_VERSION = 9;
     private final Context context;
 
     public MyDBHelper(Context context) {
@@ -23,7 +23,7 @@ public class MyDBHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE IF NOT EXISTS " + CONTACTS_TABLE_NAME + " (_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
-                "contact_name VARCHAR, contact_phone VARCHAR, contact_email VARCHAR, date_of_contact LONG, " +
+                "contact_name VARCHAR, contact_phone_code VARCHAR, contact_phone VARCHAR, contact_email VARCHAR, date_of_contact LONG, " +
                 "place_of_contact VARCHAR, date_created LONG, synced INT DEFAULT 0, date_synced LONG, deleted INT DEFAULT 0)");
 
         db.execSQL("CREATE TABLE IF NOT EXISTS " + SYMPTOMS_TABLE_NAME + " (_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -150,6 +150,11 @@ public class MyDBHelper extends SQLiteOpenHelper {
 
             case 8: //copy FLIGHTS_TABLE_NAME.date_synced
                 db.execSQL("DROP TABLE IF EXISTS " + SYMPTOMS_TABLE_NAME);
+
+                onCreate(db);
+
+            case 9: //contact_phone_code
+                db.execSQL("DROP TABLE IF EXISTS " + CONTACTS_TABLE_NAME);
 
                 onCreate(db);
 

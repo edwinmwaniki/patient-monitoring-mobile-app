@@ -31,22 +31,37 @@
                     android:tag="required" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-                <EditText
-                    android:id="@+id/contact_phone"
-                    android:layout_width="match_parent"
+                <com.hbb20.CountryCodePicker
+                    android:id="@+id/contact_phone_code"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:autofillHints=""
-                    android:drawableEnd="@drawable/ic_contacts_24px"
-                    android:drawablePadding="15dp"
-                    android:drawableTint="@color/colorPrimary"
-                    android:hint="Phone Number"
-                    android:inputType="phone"
-                    android:tag="required" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_gravity="center_vertical"
+                    android:tag="required"
+                    app:ccp_defaultNameCode="KE" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <EditText
+                        android:id="@+id/contact_phone"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints=""
+                        android:drawableEnd="@drawable/ic_contacts_24px"
+                        android:drawablePadding="15dp"
+                        android:drawableTint="@color/colorPrimary"
+                        android:hint="Phone Number"
+                        android:inputType="phone"
+                        android:tag="required" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"

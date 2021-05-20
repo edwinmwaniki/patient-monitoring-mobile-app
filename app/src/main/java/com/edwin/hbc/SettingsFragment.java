@@ -49,7 +49,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     private void update_preferences(final HashMap<String, String> setting) {
 
-        String url = "https://86c1b02c528b.ngrok.io/api/preferences";
+        String url = "https://193fcc40b094.ngrok.io/api/preferences";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 
@@ -58,7 +58,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         StringRequest request = new StringRequest(Request.Method.POST, url, new Response.Listener<String>() {
             @Override
             public void onResponse(String response) {
-                Toast.makeText(getContext(), "Settings updated successfully", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Settings updated successfully", Toast.LENGTH_SHORT).show();
             }
 
 
@@ -69,7 +69,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                 String errMsg = "Unknown error.";
 
                 if (error instanceof NetworkError) {
-                    Toast.makeText(getContext(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getActivity(), "No internet connection. Will retry once a connection is established.", Toast.LENGTH_LONG).show();
 
                 } else {
                     NetworkResponse response = error.networkResponse;
@@ -81,14 +81,14 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
                         switch (statusCode) {
                             case 404:
-                                Toast.makeText(getContext(), "Not found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Not found", Toast.LENGTH_SHORT).show();
                                 break;
                             default:
-                                Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                                 break;
                         }
                     } else {
-                        Toast.makeText(getContext(), "Unknown error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), "Unknown error", Toast.LENGTH_SHORT).show();
                     }
                 }
 
