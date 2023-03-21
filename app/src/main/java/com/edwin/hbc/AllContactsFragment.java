@@ -268,7 +268,7 @@ public class AllContactsFragment extends Fragment {
     private void post_pending_contacts() {
 
 
-        String url = "https://193fcc40b094.ngrok.io/api/contacts";
+        String url = "https://easycareapp.000webhostapp.com/api/contacts";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 

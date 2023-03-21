@@ -380,7 +380,7 @@ public class HomeFragment extends Fragment {
 
     public void get_patient_data(final int patient_id) {
 
-        String url = String.format(Locale.getDefault(), "https://193fcc40b094.ngrok.io/api/patient/%d", patient_id);
+        String url = String.format(Locale.getDefault(), "https://easycareapp.000webhostapp.com/api/patient/%d", patient_id);
 
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null, new Response.Listener<JSONArray>() {
@@ -791,7 +791,7 @@ public class HomeFragment extends Fragment {
 
         mylocation.put("geolocation", myPatient.getPatient_geolocation());
 
-        String url = "https://193fcc40b094.ngrok.io/api/location";
+        String url = "https://easycareapp.000webhostapp.com/api/location";
 
         url += "/" + myPatient.getPatient_id();
 

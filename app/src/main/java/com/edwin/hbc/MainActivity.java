@@ -175,7 +175,7 @@ public class MainActivity extends AppCompatActivity {
 
 
         //String url = "https://a8e19726e926.ngrok.io/api/patient";
-        String url = String.format("https://193fcc40b094.ngrok.io/api/patient/0/%s", URLEncoder.encode(phone, "utf-8"));
+        String url = String.format("https://easycareapp.000webhostapp.com/api/patient/0/%s", URLEncoder.encode(phone, "utf-8"));
 
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null, new Response.Listener<JSONArray>() {

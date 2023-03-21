@@ -156,7 +156,7 @@ public class PrescriptionsFragment extends Fragment {
     }
 
     private void get_prescriptions() {
-        String url = "https://193fcc40b094.ngrok.io/api/prescriptions";
+        String url = "https://easycareapp.000webhostapp.com/api/prescriptions";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 

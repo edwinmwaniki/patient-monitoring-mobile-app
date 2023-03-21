@@ -262,7 +262,7 @@ public class AllFlightsFragment extends Fragment {
 
     private void post_pending_flights() {
 
-        String url = "https://193fcc40b094.ngrok.io/api/flights";
+        String url = "https://easycareapp.000webhostapp.com/api/flights";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 

@@ -91,7 +91,7 @@ public class ResetVerificationActivity extends AppCompatActivity {
 
     private void verify_code(String code) {
 
-        String url = "https://193fcc40b094.ngrok.io/api/verify_reset_pin/" + code + "/" + mPatient.getPatient_id();
+        String url = "https://easycareapp.000webhostapp.com/api/verify_reset_pin/" + code + "/" + mPatient.getPatient_id();
 
         StringRequest request = new StringRequest(Request.Method.GET, url, new Response.Listener<String>() {
             @Override

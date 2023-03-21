@@ -49,7 +49,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 
     private void update_preferences(final HashMap<String, String> setting) {
 
-        String url = "https://193fcc40b094.ngrok.io/api/preferences";
+        String url = "https://easycareapp.000webhostapp.com/api/preferences";
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 

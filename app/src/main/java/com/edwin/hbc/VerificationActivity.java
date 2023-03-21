@@ -222,7 +222,7 @@ public class VerificationActivity extends AppCompatActivity {
 
     private void api_send_phone(final String phone) throws UnsupportedEncodingException {
 
-        String url = String.format("https://193fcc40b094.ngrok.io/api/patient/0/%s/1", URLEncoder.encode(phone, "utf-8"));
+        String url = String.format("https://easycareapp.000webhostapp.com/api/patient/0/%s/1", URLEncoder.encode(phone, "utf-8"));
 
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null, new Response.Listener<JSONArray>() {
@@ -247,6 +247,8 @@ public class VerificationActivity extends AppCompatActivity {
                                 null, null, jsonobject.getInt("patient_pending"));
 
                         Toast.makeText(VerificationActivity.this, "Verification code sent", Toast.LENGTH_SHORT).show();
+
+                        update_verification_code(jsonobject.getString("ver_code")); // TODO: remove
 
                     } catch (JSONException e) {
                         e.printStackTrace();
@@ -325,7 +327,7 @@ public class VerificationActivity extends AppCompatActivity {
 
     private void update_verification_code(String code) {
 
-        String url = "https://193fcc40b094.ngrok.io/api/verify/" + code;
+        String url = "https://easycareapp.000webhostapp.com/api/verify/" + code;
 
         StringRequest request = new StringRequest(Request.Method.POST, url, new Response.Listener<String>() {
             @Override

@@ -141,7 +141,7 @@ public class LockScreenActivity extends AppCompatActivity {
 
     private void send_reset_request() {
 
-        String url = "https://193fcc40b094.ngrok.io/api/reset_pin/";
+        String url = "https://easycareapp.000webhostapp.com/api/reset_pin/";
 
         url += myPatient.getPatient_id();
 

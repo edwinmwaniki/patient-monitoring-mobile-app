@@ -292,7 +292,7 @@ public class HomeActivity extends AppCompatActivity {
 
         mytoken.put("fcmtoken", token);
 
-        String url = "https://193fcc40b094.ngrok.io/api/fcm";
+        String url = "https://easycareapp.000webhostapp.com/api/fcm";
 
         url += "/" + patient_id;
 

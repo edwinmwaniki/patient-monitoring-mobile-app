@@ -268,7 +268,7 @@ public class MonitoringFragment extends Fragment {
     private void post_daily_symptoms() {
         get_form_data(); //get user entered data in the form of an object
 
-        String url = "https://193fcc40b094.ngrok.io/api/monitoring"; //URL to the API endpoint on the server
+        String url = "https://easycareapp.000webhostapp.com/api/monitoring"; //URL to the API endpoint on the server
 
         Patient myPatient = SharedPreferenceManager.getInstance(getContext()).getPatient();
 

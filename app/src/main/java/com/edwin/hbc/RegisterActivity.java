@@ -177,7 +177,7 @@ public class RegisterActivity extends AppCompatActivity implements StepperLayout
     }
 
     private void post_patient_data() {
-        String url = "https://193fcc40b094.ngrok.io/api/patient";
+        String url = "https://easycareapp.000webhostapp.com/api/patient";
 
         if (patientID > 0) {
             url += "/" + patientID;
